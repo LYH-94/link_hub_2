@@ -1,0 +1,54 @@
+@startuml
+' LinkHub - 類別圖
+' 2026/07/08 ver.1.0
+
+skinparam linetype ortho
+
+class HttpRestController {
+    +connectionRequest(req:HttpServletRequest, resp:HttpServletResponse):ResponseEntity<byte[]>
+    +getLinkRecord(req:HttpServletRequest, resp:HttpServletResponse, allParams:Map<String, String>):List<linkRecord>
+    
+    
+    +getURLMetadata(req:HttpServletRequest, resp:HttpServletResponse, url:String):linkRecord
+    +postLinkRecord(req:HttpServletRequest, resp:HttpServletResponse, LinkRecord:linkRecord):List<linkRecord>
+    
+    +putLinkRecord(req:HttpServletRequest, resp:HttpServletResponse, LinkRecord:linkRecord):List<linkRecord>
+    
+    +deleteLinkRecord(req:HttpServletRequest, resp:HttpServletResponse, id:Integer):List<linkRecord>
+}
+
+interface IRecordManagement {
+    +getLinkRecord(req:HttpServletRequest, resp:HttpServletResponse, allParams:Map<String, String>):List<linkRecord>
+    
+    +postLinkRecord(req:HttpServletRequest, resp:HttpServletResponse, LinkRecord:linkRecord):List<linkRecord>
+    
+    +putLinkRecord(req:HttpServletRequest, resp:HttpServletResponse, LinkRecord:linkRecord):List<linkRecord>
+    
+    +deleteLinkRecord(req:HttpServletRequest, resp:HttpServletResponse, id:Integer):List<linkRecord>
+}
+
+class RecordManagement implements IRecordManagement {
+}
+
+interface IDataAccess {
+    +getLinkRecord(req:HttpServletRequest, resp:HttpServletResponse, args:Object...):LinkRecord
+    
+    +postLinkRecord(req:HttpServletRequest, resp:HttpServletResponse, LinkRecord:linkRecord):void
+    
+    +putLinkRecord(req:HttpServletRequest, resp:HttpServletResponse, LinkRecord:linkRecord):void
+    
+    +deleteLinkRecord(req:HttpServletRequest, resp:HttpServletResponse, id:Integer):void
+}
+
+class MySQLAccess implements IDataAccess {
+}
+
+class URLUtil {
+    +getURLMetadata(req:HttpServletRequest, resp:HttpServletResponse, url:String):linkRecord
+}
+
+HttpRestController --> IRecordManagement
+HttpRestController --> URLUtil
+RecordManagement --> IDataAccess
+
+@enduml

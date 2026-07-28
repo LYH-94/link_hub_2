@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.lyh.linkhub_2.mapper.TagMapper">
+    <sql id="baseColumns">
+        id, name
+    </sql>
+
+    <select id="selectByName" resultType="com.lyh.linkhub_2.pojo.Tag">
+        SELECT
+        <include refid="baseColumns"/>
+        FROM tag
+        WHERE name = #{name}
+    </select>
+
+    <select id="selectByIds" resultType="com.lyh.linkhub_2.pojo.Tag">
+        SELECT
+        <include refid="baseColumns"/>
+        FROM tag
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
+    <select id="selectAll" resultType="com.lyh.linkhub_2.pojo.Tag">
+        SELECT
+        <include refid="baseColumns"/>
+        FROM tag
+        ORDER BY name ASC
+    </select>
+
+    <insert id="insert" parameterType="com.lyh.linkhub_2.pojo.Tag" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO tag (name)
+        VALUES (#{name})
+    </insert>
+
+    <delete id="deleteUnusedTags">
+        DELETE FROM tag
+        WHERE NOT EXISTS (
+            SELECT 1 FROM link_record_tag WHERE tag_id = tag.id
+        )
+    </delete>
+</mapper>

@@ -10,10 +10,10 @@
 	</parent>
 
 	<groupId>com.lyh</groupId>
-	<artifactId>linkhub</artifactId>
+	<artifactId>linkhub_2</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 
-	<name>linkhub</name>
+	<name>linkhub_2</name>
 	<description/>
 	<url/>
 	<licenses>

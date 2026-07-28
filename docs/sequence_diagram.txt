@@ -1,0 +1,52 @@
+@startuml
+' LinkHub - 循序圖
+' 2026/07/08 ver.1.1
+
+actor User
+participant "HttpRestController" as HttpRestController
+participant "RecordManagement" as RecordManagement
+participant "URLUtil" as URLUtil
+participant "MySQLAccess" as MySQLAccess
+
+== 用戶訪問 ==
+User ++
+User -> HttpRestController ++ : 發送訪問請求
+User <-- HttpRestController -- : 返回連結記錄頁面
+
+User -> HttpRestController ++ : 發送獲取連結記錄請求(1)
+HttpRestController -> RecordManagement ++ : 獲取連結記錄
+RecordManagement -> MySQLAccess ++ : 查詢「連結記錄」
+RecordManagement <-- MySQLAccess -- : 返回「連結記錄」
+HttpRestController <-- RecordManagement -- : 返回連結記錄
+User <-- HttpRestController -- : 返回連結記錄
+
+== 新增連結記錄 ==
+User -> HttpRestController ++ : 發送獲取 URL Metadata 請求
+HttpRestController -> URLUtil ++ : 獲取 URL Metadata
+HttpRestController <-- URLUtil -- : 返回 URL Metadata
+User <-- HttpRestController -- : 返回 URL Metadata
+
+User -> HttpRestController ++ : 發送新增記錄請求
+HttpRestController -> RecordManagement ++ : 新增連結記錄
+RecordManagement -> MySQLAccess ++ : 新增「連結記錄」
+RecordManagement <-- MySQLAccess -- : 新增完成
+HttpRestController <-- RecordManagement -- : 新增完成
+User <-- HttpRestController -- : 通知重新發送獲取連結記錄請求(1)
+
+== 修改連結記錄 ==
+User -> HttpRestController ++ : 發送修改記錄請求
+HttpRestController -> RecordManagement ++ : 修改連結記錄
+RecordManagement -> MySQLAccess ++ : 修改「連結記錄」
+RecordManagement <-- MySQLAccess -- : 修改完成
+HttpRestController <-- RecordManagement -- : 修改完成
+User <-- HttpRestController -- : 通知重新發送獲取連結記錄請求(1)
+
+== 刪除連結記錄 ==
+User -> HttpRestController ++ : 發送刪除記錄請求
+HttpRestController -> RecordManagement ++ : 刪除連結記錄
+RecordManagement -> MySQLAccess ++ : 刪除「連結記錄」
+RecordManagement <-- MySQLAccess -- : 刪除完成
+HttpRestController <-- RecordManagement -- : 刪除完成
+User <-- HttpRestController -- : 通知重新發送獲取連結記錄請求(1)
+
+@enduml

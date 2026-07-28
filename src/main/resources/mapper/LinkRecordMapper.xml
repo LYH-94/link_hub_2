@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.lyh.linkhub_2.mapper.LinkRecordMapper">
+    <sql id="baseColumns">
+        id, title, url, HEX(url_hash) as url_hash, status_id, created_at, last_edited_time
+    </sql>
+
+    <select id="selectAll" resultType="com.lyh.linkhub_2.pojo.LinkRecord">
+        SELECT
+        <include refid="baseColumns"/>
+        FROM link_record
+        <where>
+            <if test="params.filterTag != null and params.filterTag != ''">
+                id IN (
+                    SELECT lrt.link_record_id
+                    FROM link_record_tag lrt
+                    JOIN tag t ON lrt.tag_id = t.id
+                    WHERE t.name = #{params.filterTag}
+                )
+            </if>
+        </where>
+        <choose>
+            <when test="params.sortDirection == 'asc'">
+                ORDER BY created_at ASC
+            </when>
+            <otherwise>
+                ORDER BY created_at DESC
+            </otherwise>
+        </choose>
+        LIMIT #{params.pageSize} OFFSET #{params.offset}
+    </select>
+
+    <select id="selectById" resultType="com.lyh.linkhub_2.pojo.LinkRecord">
+        SELECT
+        <include refid="baseColumns"/>
+        FROM link_record
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.lyh.linkhub_2.pojo.LinkRecord" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO link_record (title, url, url_hash, status_id, created_at, last_edited_time)
+        VALUES (#{title}, #{url}, UNHEX(#{urlHash}), #{statusId}, #{createdAt}, #{lastEditedTime})
+    </insert>
+
+    <update id="update" parameterType="com.lyh.linkhub_2.pojo.LinkRecord">
+        UPDATE link_record
+        <set>
+            <if test="title != null">title = #{title},</if>
+            <if test="url != null">url = #{url},</if>
+            <if test="urlHash != null">url_hash = UNHEX(#{urlHash}),</if>
+            <if test="statusId != null">status_id = #{statusId},</if>
+            <if test="lastEditedTime != null">last_edited_time = #{lastEditedTime},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM link_record
+        WHERE id = #{id}
+    </delete>
+</mapper>

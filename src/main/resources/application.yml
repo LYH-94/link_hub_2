@@ -1,11 +1,11 @@
 spring:
   application:
-    name: linkhub
+    name: linkhub_2
   datasource:
-    url: jdbc:mysql://localhost:3306/demo_db?serverTimezone=UTC
+    url: ${DATABASE_URL:jdbc:mysql://localhost:3306/linkhub_2_db?serverTimezone=UTC}
     driver-class-name: com.mysql.cj.jdbc.Driver
-    username: demo
-    password: demo123
+    username: ${DATABASE_USERNAME:linkhub_2_user}
+    password: ${DATABASE_PASSWORD:}
     type: com.zaxxer.hikari.HikariDataSource
 
 mybatis:
