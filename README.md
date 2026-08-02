@@ -1,7 +1,29 @@
 # LinkHub_2
 
+[關於](#關於)
+
+[功能說明](#功能說明)
+
+[快速啟動（Docker）](#quick-start-docker)
+
+[開始使用（本機開發模式）](#get-started-native-development)
+
+[技術堆疊](#技術堆疊)
+
+[專案結構](#專案結構)
+
+[資料庫設計](#資料庫設計)
+
+[API 規格](#api-space)
+
+[AI 輔助開發聲明](#api-assisted-development)
+
+---
+
+## 關於
 LinkHub_2 是一個用於管理 URL 連結的 Web 應用程式，提供連結記錄的新增、編輯、刪除、查詢、標籤篩選、時間排序與分頁等功能。
 
+※該專案目前為透過瀏覽器使用的單機應用。
 ## 功能說明
 
 ### 前端功能
@@ -24,7 +46,7 @@ LinkHub_2 是一個用於管理 URL 連結的 Web 應用程式，提供連結記
 - 分頁查詢（每頁 10 筆）
 - SHA-256 URL 雜湊確保連結唯一性
 
-## 快速啟動（Docker）
+## <a id="quick-start-docker"></a>快速啟動（Docker）
 
 ###  prerequisites
 
@@ -63,7 +85,7 @@ docker-compose down
 docker-compose down -v
 ```
 
-## 開始使用（本機開發模式）
+## <a id="get-started-native-development"></a>開始使用（本機開發模式）
 
 ###  prerequisites
 
@@ -160,7 +182,7 @@ link_hub_2/
 - `tag`：標籤表
 - `link_record_tag`：連結與標籤關聯表
 
-## API 規格
+## <a id="api-space"></a>API 規格
 
 詳細 API 規格請參閱 [`docs/openapi.yaml`](./docs/openapi.yaml)。
 
@@ -174,7 +196,7 @@ link_hub_2/
 - `POST /url/metadata`：從 URL 取得元數據
 - `GET /tags`：取得所有標籤
 
-## AI 輔助開發聲明
+## <a id="api-assisted-development"></a>AI 輔助開發聲明
 
 本專案由 **AI 輔助開發** 完成。開發過程中使用了 AI 工具來加速程式碼撰寫、架構設計與除錯。
 
